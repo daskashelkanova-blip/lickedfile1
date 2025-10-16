@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>кабинет д. М, 2009</title>
+  <style>
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 0.99;
+      }
+      20%, 24%, 55% {
+        opacity: 0.4;
+      }
+    }
+
+    @keyframes noise {
+      0% { background-position: 0 0; }
+      100% { background-position: 100% 100%; }
+    }
+
+    body {
+      background-color: #1a1a1a;
+      background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 1%, transparent 1%), 
+                        url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg==');
+      background-repeat: repeat;
+      font-family: 'Courier New', monospace;
+      color: #d8c8a6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      animation: flicker 3s infinite;
+    }
+
+    .player {
+      background: radial-gradient(circle at center, #2e2e2e 0%, #1d1d1d 100%);
+      border: 4px solid #6b4723;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 60px rgba(255, 190, 110, 0.1);
+      text-align: center;
+      max-width: 380px;
+      animation: flicker 4s infinite;
+      position: relative;
+    }
+
+    .player::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQnJyco6Ojs/Pz7Ozs5mZmQAAACH5BAAAAAAALAAAAAAQABAAAAM6CLrc/jDKSau9OOvNu/9gKI5kaZ4yrymIZ5rqYJADs=');
+      background-repeat: repeat;
+      opacity: 0.07;
+      pointer-events: none;
+      animation: noise 0.3s infinite linear;
+    }
+
+    .title {
+      font-size: 18px;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      color: #e2d5bb;
+      text-shadow: 0 0 8px rgba(200,180,120,0.4);
+    }
+
+    audio {
+      width: 100%;
+      outline: none;
+      margin-top: 10px;
+      filter: sepia(90%) saturate(60%) grayscale(1) contrast(90%) brightness(0.9);
+    }
+
+    .buttons {
+      margin-top: 12px;
+    }
+
+    button {
+      background-color: #6b4723;
+      color: #f0e6d2;
+      border: none;
+      padding: 10px 15px;
+      margin: 0 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: 'Courier New', monospace;
+      box-shadow: 0 0 4px rgba(255, 220, 160, 0.3);
+    }
+
+    button:hover {
+      background-color: #84552c;
+      box-shadow: 0 0 10px rgba(255, 200, 140, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="player">
+    <div class="title">кабинет д. М, 2009</div>
+    <audio id="audio" src="ElevenLabs_2025_02_11T10_57_33_Charlotte_pre_s50_sb75_se0_b_m2_V1 (1).mp3"></audio>
+    <div class="buttons">
+      <button onclick="document.getElementById('audio').play()">▶ Play</button>
+      <button onclick="document.getElementById('audio').pause()">❚❚ Pause</button>
+      <button onclick="document.getElementById('audio').currentTime = 0">⏮ Restart</button>
+    </div>
+  </div>
+</body>
+</html>
